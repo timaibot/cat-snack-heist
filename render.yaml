@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: cat-snack-heist
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    autoDeployTrigger: "off"
+    healthCheckPath: /healthz

@@ -1,0 +1,10 @@
+{
+  "name": "cat-snack-heist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "貓咪偷零食：多人連線貓咪小遊戲",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "ws": "8.23.4" }
+}
