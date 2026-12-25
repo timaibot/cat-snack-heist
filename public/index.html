@@ -6,7 +6,7 @@
 <title>貓咪偷零食</title>
 <meta property="og:title" content="貓咪偷零食">
 <meta property="og:description" content="主人撒零食囉！點進來跟我搶。">
-<meta name="description" content="貓咪偷零食 is a mobile multiplayer party game in Traditional Chinese. Up to four cats grab snacks the owner throws, stash them in their own bed, raid other cats' stashes and swat thieves in a 90-second round. Play solo against computer cats, two players on one phone, or online with a room code. Cartoon living room, yellow and pink. Also: cat game, snack stealing arcade game.">
+<meta name="description" content="貓咪偷零食 is a mobile multiplayer party game in Traditional Chinese. Up to four cats grab snacks the owner throws, stash them in their own bed, raid other cats' stashes and swat thieves in a 30-second round. Play solo against computer cats, two players on one phone, or online with a room code. Cartoon living room, yellow and pink. Also: cat game, snack stealing arcade game.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2d1a33;--sun:#ffd23f;--pink:#ff4f79;--teal:#17646d;--white:#fff}
@@ -79,7 +79,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 <main id="home" class="screen">
   <canvas id="hero" role="img" aria-label="主人在櫃檯後面撒零食，三隻貓咪抬頭等著搶"></canvas>
   <div class="wrap">
-    <div><h1>貓咪偷零食</h1><p>主人撒零食囉！90 秒內搶最多、藏最多的貓獲勝。</p></div>
+    <div><h1>貓咪偷零食</h1><p>主人撒零食囉！30 秒內搶最多、藏最多的貓獲勝。</p></div>
     <div class="cols">
       <section class="stack">
         <label for="nick">貓咪的名字</label>
@@ -119,7 +119,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 </main>
 
 <main id="game" class="screen" hidden>
-  <div id="top"><button id="bQuit">離開</button><div id="time">90</div><button id="bMute">聲音：開</button></div>
+  <div id="top"><button id="bQuit">離開</button><div id="time">30</div><button id="bMute">聲音：開</button></div>
   <div id="score"></div>
   <div id="stage"><canvas id="cv"></canvas>
     <div id="pad"><div class="joy" id="joy1"><i></i></div><button class="paw" id="paw1">貓掌</button><button class="paw" id="paw2" hidden>貓掌</button><div class="joy" id="joy2" hidden><i></i></div></div>
@@ -133,7 +133,7 @@ ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 const $=i=>document.getElementById(i), R=Math.random, TAU=Math.PI*2;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, num=(v,d=0)=>Number.isFinite(+v)?+v:d, dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const PAGE_URL=location.origin+'/';
-const W=720,H=960,ROUND=90,CAP=4,INK='#2d1a33',FONT='Huninn,"PingFang TC",sans-serif';
+const W=720,H=960,ROUND=30,CAP=4,INK='#2d1a33',FONT='Huninn,"PingFang TC",sans-serif';
 const NEST=[{x:92,y:330},{x:628,y:330},{x:92,y:770},{x:628,y:770}];
 const COL=['#e23763','#1f6fd6','#7a42c9','#1c8a55'];
 const TABLE={x:360,y:560,r:70};
@@ -291,7 +291,7 @@ function step(dt){ // 只有房主（或單機）執行
  if(G.t<=0){G.ph='end';return}
  G.next-=dt;G.special-=dt;
  const dx=G.otx-G.ox;if(Math.abs(dx)<6)G.otx=110+R()*500;else G.ox+=Math.sign(dx)*Math.min(Math.abs(dx),130*dt);
- const rush=G.t<20;
+ const rush=G.t<10;
  if(G.special<=0){G.special=17;const[x,y]=freeSpot();toss(x,y,'t',G.ox+70,90);G.th++}
  if(G.next<=0){G.next=rush?.5:1.15+R()*.5;G.th++;for(let i=0;i<(R()<.35?2:1);i++){const[x,y]=freeSpot();toss(x,y,'',G.ox+70,90)}}
  for(const s of G.sn)s.age+=dt;
@@ -429,7 +429,7 @@ function fx(dt){
    if(q.l<p.l){c.shake=.5;pop('−'+(p.n-q.n),NEST[i].x,NEST[i].y-50,'#ff9db3');if(m){say('有貓在偷你的零食！');SFX.alarm()}}});
   if(prev.ph!==cur.ph){if(cur.ph==='play'){say('開搶！');SFX.go()}if(cur.ph==='end')SFX.end()}}
  prev=cur;
- const s=Math.ceil(G.t);if(s!==lastSec){if(G.ph==='count'&&G.t>.4)SFX.beep();if(G.ph==='play'){if(s===20)say('最後 20 秒，主人瘋狂撒零食！');if(s<=5)SFX.beep()}lastSec=s}
+ const s=Math.ceil(G.t);if(s!==lastSec){if(G.ph==='count'&&G.t>.4)SFX.beep();if(G.ph==='play'){if(s===10)say('最後 10 秒，主人瘋狂撒零食！');if(s<=5)SFX.beep()}lastSec=s}
  banT-=dt;for(const f of fxs)f.t-=dt*1.1;fxs=fxs.filter(f=>f.t>0)}
 
 /* ---------- 主畫面繪製 ---------- */
